@@ -1,0 +1,20 @@
+{% extends 'botiga/base.html' %}
+{% block content %}
+<h2>Historial de comandes de {{ nom_usuari }}</h2>
+
+{% for factura in factures %}
+    <div class="mb-3 border p-3 rounded">
+        <p><strong>Número factura:</strong> {{ factura.num_factura }}</p>
+        <p><strong>Data:</strong> {{ factura.data_factura }}</p>
+        <p><strong>Total:</strong> {{ factura.total_factura }} €</p>
+
+        <a class="btn btn-outline-primary"
+            href="{% url 'reimprimir_factura' factura.id_factura %}">
+            Reimprimir factura
+        </a>
+     
+    </div>
+{% empty %}
+    <p>No hi ha factures disponibles.</p>
+{% endfor %}
+{% endblock %}

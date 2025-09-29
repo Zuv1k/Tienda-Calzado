@@ -1,0 +1,160 @@
+{% extends 'botiga/base.html' %}
+
+{% block content %}
+<div class="container mt-5 pt-5">
+    <div class="row">
+
+        <div class="col-md-6">
+            <div class="easyzoom easyzoom--overlay easyzoom--with-thumbnails">
+                {% if fotos %}
+                    <a href="{{ fotos.0.imatge.url }}">
+                        <img src="{{ fotos.0.imatge.url }}" alt="Producte principal" class="img-fluid" id="main-image" />
+                    </a>
+                {% endif %}
+            </div>
+            <div class="thumbnails mt-3">
+                {% for foto in fotos %}
+                    <a href="{{ foto.imatge.url }}" data-standard="{{ foto.imatge.url }}" class="thumbnail-link">
+                        <img src="{{ foto.imatge.url }}" alt="Miniatura {{ forloop.counter }}" class="img-thumbnail" style="width: 80px; height: auto; margin-right: 10px;">
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="border rounded shadow-sm p-4 h-90 d-flex flex-column justify-content-between">
+                <div>
+                    <h1 class="fw-bold">{{ producte.nom }}</h1>
+                    <h5 class="text-muted">Color: {{ variant.color }}</h5>
+                    <div class="mt-3">
+                        {{ producte.descripcio|safe }}
+                    </div>
+                    
+
+                    {% if variant.descompte %}
+                        <p class="mt-3 mb-1">
+                            <span class="badge bg-danger">Descompte {{ variant.descompte }}%</span>
+                        </p>
+                        <p class="fs-5">
+                            <span class="text-decoration-line-through text-muted">{{ variant.preu }} €</span>
+                            <span class="fw-bold text-success">{{ preu_descompte }} €</span>
+                        </p>
+                    {% else %}
+                        <p class="fs-4 fw-bold">{{ variant.preu }} €</p>
+                    {% endif %}
+
+                   
+                    <form method="post" action="{% url 'afegir_a_cistella' %}" id="cistella-form">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="talla-select" class="form-label">Selecciona una talla:</label>
+                            <select id="talla-select" name="talla_id" class="form-select" required>
+                                <option value="" disabled selected>-- Escull talla --</option>
+                                {% for item in estoc %}
+                                    <option value="{{ item.talla.id_talla }}" data-stock="{{ item.quantitat }}">
+                                        Talla {{ item.talla.num }} ({{ item.quantitat }} unitats disponibles)
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div id="stock-status" class="mb-3 text-muted"></div>
+
+                        <div class="mb-3">
+                            <label for="quantitat" class="form-label">Quantitat:</label>
+                            <input type="number" id="quantitat" name="quantitat" class="form-control" min="1" value="1" required disabled>
+                        </div>
+
+                        <input type="hidden" name="variant_id" value="{{ variant.id_variant }}">
+
+                        <button type="submit" class="btn btn-dark w-100 py-2" id="afegirCarretBtn" disabled>Afegir a la cistella</button>
+
+                    </form>
+                    <form method="post" action="{% url 'afegir_stock' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="talla_id" id="talla-id-hidden" value="{{ talla_id }}"> 
+                        <input type="hidden" name="variant_id" value="{{ variant.id_variant }}">  
+                        <button type="submit" class="btn btn-warning w-100 py-2 mt-2" id="afegirStockBtn" disabled>+10 Estoc</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% if altres_variants %}
+    <div class="ms-4 mt-4">
+        <h5>Altres variants disponibles:</h5>
+        <div class="d-flex flex-wrap">
+            {% for v in altres_variants %}
+                <a href="{% url 'variant_detail' v.id_variant %}" class="text-decoration-none text-dark">
+                    <div class="card me-3 shadow-sm" style="width: 120px;">
+                        {% if v.fotos.exists %}
+                            <img src="{{ v.fotos.first.imatge.url }}" class="card-img-top" alt="Color {{ v.color }}">
+                        {% else %}
+                            <div class="text-center py-4 bg-light">Sense imatge</div>
+                        {% endif %}
+                        <div class="card-body text-center">
+                            <small class="fw-bold">{{ v.color }}</small>
+                        </div>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const tallaSelect = document.getElementById('talla-select');
+        const quantitatInput = document.getElementById('quantitat');
+        const stockStatus = document.getElementById('stock-status');
+        const form = document.getElementById('cistella-form');
+        const afegirCarretBtn = document.getElementById('afegirCarretBtn');  
+        const afegirStockBtn = document.getElementById('afegirStockBtn');
+        const tallaIdHidden = document.getElementById('talla-id-hidden');
+    
+        tallaSelect.addEventListener('change', function () {
+            const selectedOption = tallaSelect.options[tallaSelect.selectedIndex];
+            const stock = parseInt(selectedOption.getAttribute('data-stock'));
+    
+            if (!isNaN(stock)) {
+                if (stock > 0) {
+                    stockStatus.textContent = `Estoc disponible: ${stock} unitats`;
+                    stockStatus.classList.remove('text-danger');
+                    quantitatInput.max = stock;
+                    quantitatInput.value = 1;
+                    quantitatInput.disabled = false;
+                    afegirStockBtn.disabled = false;
+                    tallaIdHidden.value = selectedOption.value;
+    
+                    afegirCarretBtn.disabled = false; 
+                } else {
+                    stockStatus.textContent = `Sense estoc disponible per aquesta talla.`;
+                    stockStatus.classList.add('text-danger');
+                    quantitatInput.disabled = true;
+                    afegirCarretBtn.disabled = true;
+                    afegirStockBtn.disabled = true;
+    
+                    afegirCarretBtn.disabled = true; 
+                }
+            }
+        });
+    
+        quantitatInput.addEventListener('input', function () {
+            const max = parseInt(this.max);
+            let val = parseInt(this.value);
+            if (val > max) this.value = max;
+            if (val < 1 || isNaN(val)) this.value = 1;
+        });
+    
+        form.addEventListener('submit', function (e) {
+            if (!tallaSelect.value) {
+                e.preventDefault();
+                alert('Has de seleccionar una talla abans de continuar.');
+            }
+        });
+    });
+    </script>
+    
+{% endblock %}

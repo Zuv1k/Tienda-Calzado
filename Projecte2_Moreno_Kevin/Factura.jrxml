@@ -1,0 +1,666 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.6.final using JasperReports Library version 6.20.6-5c96b6aa8a39ac1dc6b6bea4b81168e16dd39231  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Factura" pageWidth="595" pageHeight="842" whenNoDataType="NoDataSection" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="dc31cd50-e65a-4592-b30a-680c851f9312">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Botiga"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w1" value="659"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w2" value="329"/>
+	<property name="ireport.jasperserver.url" value="http://localhost:8080/jasperserver/"/>
+	<property name="ireport.jasperserver.user" value="jasperadmin"/>
+	<property name="ireport.jasperserver.report.resource" value="/reports/Factura_files/main_jrxml"/>
+	<property name="ireport.jasperserver.reportUnit" value="/reports/Factura"/>
+	<subDataset name="Dataset1" uuid="e7e086cd-0570-453e-a70e-7ca70c190197">
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+	</subDataset>
+	<subDataset name="Dataset2" uuid="ef4df005-b486-4bdd-adfa-d22d1d851d68">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Botiga"/>
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+	</subDataset>
+	<subDataset name="Dataset3" uuid="544be805-6331-4f35-b84b-53324ddc98aa">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Botiga"/>
+		<queryString language="SQL">
+			<![CDATA[SELECT 
+
+    lf.num_linia,
+    lf.producte,
+    lf.quantitat,
+    lf.descompte,
+    lf.preu_unitat,
+    lf.iva,
+    lf.preu_final,
+    lf.import_total
+FROM myapp_liniafactura lf]]>
+		</queryString>
+		<field name="num_linia" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="num_linia"/>
+			<property name="com.jaspersoft.studio.field.label" value="num_linia"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+		</field>
+		<field name="producte" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="producte"/>
+			<property name="com.jaspersoft.studio.field.label" value="producte"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+		</field>
+		<field name="quantitat" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="quantitat"/>
+			<property name="com.jaspersoft.studio.field.label" value="quantitat"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+		</field>
+		<field name="descompte" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="descompte"/>
+			<property name="com.jaspersoft.studio.field.label" value="descompte"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+		</field>
+		<field name="preu_unitat" class="java.math.BigDecimal">
+			<property name="com.jaspersoft.studio.field.name" value="preu_unitat"/>
+			<property name="com.jaspersoft.studio.field.label" value="preu_unitat"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+		</field>
+		<field name="iva" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="iva"/>
+			<property name="com.jaspersoft.studio.field.label" value="iva"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+		</field>
+		<field name="preu_final" class="java.math.BigDecimal">
+			<property name="com.jaspersoft.studio.field.name" value="preu_final"/>
+			<property name="com.jaspersoft.studio.field.label" value="preu_final"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+		</field>
+		<field name="import_total" class="java.math.BigDecimal">
+			<property name="com.jaspersoft.studio.field.name" value="import_total"/>
+			<property name="com.jaspersoft.studio.field.label" value="import_total"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+		</field>
+	</subDataset>
+	<parameter name="Factura" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="numFactura" class="java.lang.String"/>
+	<parameter name="anyFactura" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT num_factura,
+	data_factura,
+	noms_client,
+	nif_client,
+	adre_client,
+	localitat_client,
+	codi_postal_C,
+	nif_empr,
+	codPos_empr,
+	adre_empr,
+	localitat_empr,
+	baseImp,
+	total_iva,
+	total_factura,
+	logo,
+	metodePaga,
+	importEnvit,
+	num_linia,
+	producte,
+	quantitat,
+	preu_unitat,
+	preu_final,
+	iva,
+	talla,
+	variant,
+	descompte,
+	import_total,
+	nom_empresa,
+	total_amb_iva,
+	telefon_empr
+FROM myapp_factura f
+	JOIN myapp_liniafactura lf ON f.id_factura = lf.factura_id
+WHERE(
+    ($P{numFactura} IS NULL OR $P{anyFactura} IS NULL)
+    OR f.num_factura = CONCAT($P{numFactura}, '-', $P{anyFactura})
+)]]>
+	</queryString>
+	<field name="num_factura" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="num_factura"/>
+		<property name="com.jaspersoft.studio.field.label" value="num_factura"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<field name="data_factura" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="data_factura"/>
+		<property name="com.jaspersoft.studio.field.label" value="data_factura"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<field name="noms_client" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="noms_client"/>
+		<property name="com.jaspersoft.studio.field.label" value="noms_client"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<field name="nif_client" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nif_client"/>
+		<property name="com.jaspersoft.studio.field.label" value="nif_client"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<field name="adre_client" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="adre_client"/>
+		<property name="com.jaspersoft.studio.field.label" value="adre_client"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<field name="localitat_client" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="localitat_client"/>
+		<property name="com.jaspersoft.studio.field.label" value="localitat_client"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<field name="codi_postal_C" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="codi_postal_C"/>
+		<property name="com.jaspersoft.studio.field.label" value="codi_postal_C"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<field name="nif_empr" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nif_empr"/>
+		<property name="com.jaspersoft.studio.field.label" value="nif_empr"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<field name="codPos_empr" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="codPos_empr"/>
+		<property name="com.jaspersoft.studio.field.label" value="codPos_empr"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<field name="adre_empr" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="adre_empr"/>
+		<property name="com.jaspersoft.studio.field.label" value="adre_empr"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<field name="localitat_empr" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="localitat_empr"/>
+		<property name="com.jaspersoft.studio.field.label" value="localitat_empr"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<field name="baseImp" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="baseImp"/>
+		<property name="com.jaspersoft.studio.field.label" value="baseImp"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<field name="total_iva" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total_iva"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_iva"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<field name="total_factura" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total_factura"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_factura"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<field name="logo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="logo"/>
+		<property name="com.jaspersoft.studio.field.label" value="logo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<field name="metodePaga" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="metodePaga"/>
+		<property name="com.jaspersoft.studio.field.label" value="metodePaga"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<field name="importEnvit" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="importEnvit"/>
+		<property name="com.jaspersoft.studio.field.label" value="importEnvit"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<field name="num_linia" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="num_linia"/>
+		<property name="com.jaspersoft.studio.field.label" value="num_linia"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+	</field>
+	<field name="producte" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="producte"/>
+		<property name="com.jaspersoft.studio.field.label" value="producte"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+	</field>
+	<field name="quantitat" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="quantitat"/>
+		<property name="com.jaspersoft.studio.field.label" value="quantitat"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+	</field>
+	<field name="preu_unitat" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="preu_unitat"/>
+		<property name="com.jaspersoft.studio.field.label" value="preu_unitat"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+	</field>
+	<field name="preu_final" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="preu_final"/>
+		<property name="com.jaspersoft.studio.field.label" value="preu_final"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+	</field>
+	<field name="iva" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="iva"/>
+		<property name="com.jaspersoft.studio.field.label" value="iva"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+	</field>
+	<field name="talla" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="talla"/>
+		<property name="com.jaspersoft.studio.field.label" value="talla"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+	</field>
+	<field name="variant" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="variant"/>
+		<property name="com.jaspersoft.studio.field.label" value="variant"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+	</field>
+	<field name="descompte" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="descompte"/>
+		<property name="com.jaspersoft.studio.field.label" value="descompte"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+	</field>
+	<field name="import_total" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="import_total"/>
+		<property name="com.jaspersoft.studio.field.label" value="import_total"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+	</field>
+	<field name="nom_empresa" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nom_empresa"/>
+		<property name="com.jaspersoft.studio.field.label" value="nom_empresa"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<field name="total_amb_iva" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total_amb_iva"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_amb_iva"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_liniafactura"/>
+	</field>
+	<field name="telefon_empr" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="telefon_empr"/>
+		<property name="com.jaspersoft.studio.field.label" value="telefon_empr"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="myapp_factura"/>
+	</field>
+	<group name="factu" isStartNewPage="true">
+		<groupExpression><![CDATA[$F{num_factura}]]></groupExpression>
+		<groupHeader>
+			<band height="272">
+				<image>
+					<reportElement x="15" y="5" width="140" height="116" uuid="bb5568d3-7475-42a3-b887-168f551bb70b"/>
+					<imageExpression><![CDATA["C:/Users/isard/Desktop/Black and White Circle Icon Business Logo/2.png"]]></imageExpression>
+				</image>
+				<staticText>
+					<reportElement x="160" y="50" width="20" height="20" uuid="de5f8473-0480-440d-be63-82e0aeafdc57"/>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[NIF]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="160" y="20" width="180" height="20" uuid="a1a4c157-3dfe-4af6-ad6b-9054a8a0516a"/>
+					<textElement>
+						<font size="14"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{nom_empresa}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="180" y="50" width="160" height="20" uuid="3625881e-314c-4879-ae4b-d2a2806ca915"/>
+					<textFieldExpression><![CDATA[$F{nif_empr}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="430" y="13" width="65" height="18" uuid="704469bb-c285-4177-a7ee-48e16c6d1de9"/>
+					<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/yy").format($F{data_factura})]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="470" y="30" width="90" height="20" uuid="420b40b8-e42d-480c-a470-a873c687abc5"/>
+					<textFieldExpression><![CDATA[$F{num_factura}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="400" y="13" width="30" height="18" uuid="ebf266fd-6f8b-42aa-9c14-df85bc3a58f8"/>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Data:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="400" y="30" width="70" height="20" uuid="003af231-1c14-4b00-9e88-19a68273a334"/>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Nº Factura:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="160" y="80" width="40" height="20" uuid="5b3dafe7-b808-448e-bd69-528c88612cb6"/>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Direcció]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="200" y="80" width="320" height="20" uuid="e5c40c8f-30f9-489d-8363-71cf690361b4"/>
+					<textFieldExpression><![CDATA[$F{adre_empr}+", ("+$F{codPos_empr}+"), "+$F{localitat_empr}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="160" y="110" width="40" height="20" uuid="e4a6570f-6e97-487b-aa2d-a6cec6e2d157"/>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Telefon]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="200" y="110" width="100" height="20" uuid="86ec3edf-a78f-4fd2-9723-a04282ea19b3"/>
+					<textFieldExpression><![CDATA[$F{telefon_empr}]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement x="-20" y="130" width="595" height="1" uuid="26c8eb38-0d11-480c-a4c8-bfb0bb7d15ad"/>
+				</line>
+				<staticText>
+					<reportElement x="230" y="135" width="115" height="20" uuid="21c1a6fb-e10f-4cb8-bf4b-fbd198f64ae9"/>
+					<textElement>
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Dades del client]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="20" y="155" width="104" height="20" uuid="0a58ec19-23b2-4a57-81ce-306505fe9c42"/>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Nom i Cognoms:]]></text>
+				</staticText>
+				<line>
+					<reportElement x="-20" y="226" width="595" height="1" uuid="44286ecc-07cb-4d57-97fc-24983f2b76a7"/>
+				</line>
+				<staticText>
+					<reportElement x="20" y="175" width="45" height="20" uuid="0a860e8d-4f78-4e09-9969-0d3c0f67debf"/>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[DNI/NIF:]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="65" y="175" width="100" height="20" uuid="7c0755c4-eae3-4aab-85bd-1312cbe26be0"/>
+					<textFieldExpression><![CDATA[$F{nif_client}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="125" y="155" width="100" height="20" uuid="14a7e77e-0a6f-4168-810f-7325089dc894"/>
+					<textFieldExpression><![CDATA[$F{noms_client}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="20" y="195" width="45" height="20" uuid="4015f351-5238-4ed0-8fd9-656ace280428"/>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Direcció:]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="65" y="195" width="320" height="20" uuid="27822ab6-b7ab-4af6-9716-584cd947d4dc"/>
+					<textFieldExpression><![CDATA[$F{adre_client}+", ("+$F{codi_postal_C}+"), "+$F{localitat_client}]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement x="-20" y="246" width="595" height="1" uuid="45d6c4be-453d-430d-ba0d-81bbbaed8147"/>
+				</line>
+				<staticText>
+					<reportElement x="225" y="226" width="115" height="20" uuid="ecbb7fea-cdd5-4645-882a-77213c9f62de"/>
+					<textElement>
+						<font size="14" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Factura]]></text>
+				</staticText>
+				<line>
+					<reportElement x="-20" y="264" width="595" height="1" uuid="1a978c92-b57b-4cbc-a85b-448e292cd249"/>
+				</line>
+				<staticText>
+					<reportElement x="25" y="247" width="45" height="20" uuid="4a8247b8-f2bc-4968-a3ec-5f25da99567d"/>
+					<textElement textAlignment="Center">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Producte:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="-20" y="247" width="45" height="20" uuid="18b1f61c-d95d-4cfb-9698-c7193271a7c4"/>
+					<textElement textAlignment="Center">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Nº Linia]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="153" y="247" width="45" height="20" uuid="c52c5d6a-5809-45ae-9c2f-722bb7f19878"/>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Quantitat]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="210" y="247" width="57" height="20" uuid="6855914e-0ca7-4215-b16d-f3ab0934249e"/>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Preu Unitat]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="270" y="247" width="57" height="20" uuid="389c4096-c1f0-4d65-9974-6ead0da8ae50"/>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Descompte]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="462" y="247" width="32" height="20" uuid="4e636e91-449d-4583-8b96-9c4f1f6750d8"/>
+					<textElement textAlignment="Center">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Iva]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="330" y="247" width="61" height="20" uuid="936a9ecc-63c3-4ace-a75b-575d6ae15a44"/>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Preu Final]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="382" y="247" width="78" height="20" uuid="3214ba4d-4b64-4931-b3a2-b9ed80d0897c"/>
+					<textElement textAlignment="Center">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Subtotal]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="500" y="247" width="61" height="20" uuid="895f796f-c023-4f85-89eb-89870251fee2"/>
+					<textElement textAlignment="Center">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Total Linia]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="80" y="247" width="74" height="20" uuid="bb0ad37d-84ea-4ea1-9590-d9356fc50728"/>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Code-Variant]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="147">
+				<rectangle>
+					<reportElement x="335" y="10" width="206" height="133" uuid="4937d053-85b2-4704-a373-596d0e19513a"/>
+				</rectangle>
+				<textField>
+					<reportElement x="440" y="53" width="100" height="20" uuid="fb55636b-8446-4afd-903f-505e349d2759"/>
+					<textElement textAlignment="Right"/>
+					<textFieldExpression><![CDATA[$F{baseImp}+" € "]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="440" y="83" width="100" height="20" uuid="c3e195df-a643-4391-afb7-bf3939090887"/>
+					<textElement textAlignment="Right"/>
+					<textFieldExpression><![CDATA[$F{total_iva}+" € "]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="440" y="113" width="100" height="20" uuid="7a70c770-e15d-4da4-ae96-ed1958ccfb8d"/>
+					<textElement textAlignment="Right"/>
+					<textFieldExpression><![CDATA[$F{total_factura}+" € "]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement x="-20" y="2" width="595" height="1" uuid="00f75944-139d-4286-af3f-4301e5d36451"/>
+				</line>
+				<staticText>
+					<reportElement x="345" y="53" width="95" height="20" uuid="517dfce2-3325-4699-bb83-802f4ad3148a"/>
+					<textElement textAlignment="Left">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Base imposable]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="345" y="83" width="95" height="20" uuid="e9888d7e-ea61-4b86-8fd0-53a5ef9690ad"/>
+					<textElement textAlignment="Left">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Impost valor afegit]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="345" y="113" width="95" height="20" uuid="2b801236-85bc-45a3-9428-4cabb0b47ef4"/>
+					<textElement textAlignment="Left">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Total factura]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="345" y="23" width="95" height="20" uuid="bafee6b9-d8fe-4659-900b-5aae2a4f436e"/>
+					<textElement textAlignment="Left">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Enviament]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="440" y="23" width="100" height="20" uuid="f100d090-38b1-4e5a-bd27-e53c3f8f15ec"/>
+					<textElement textAlignment="Right"/>
+					<textFieldExpression><![CDATA[$F{importEnvit}+" € "]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="0" y="10" width="120" height="20" uuid="420cf22b-1da3-4086-9bdc-a88125b87fc6"/>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Format de Pagament:]]></text>
+				</staticText>
+				<rectangle>
+					<reportElement x="95" y="30" width="29" height="33" uuid="59fd0276-e7c7-4ec7-9a2c-d4d139f54687"/>
+				</rectangle>
+				<line>
+					<reportElement x="95" y="41" width="29" height="1" uuid="c8a7456b-6525-4fc9-b818-0f296399ba91"/>
+				</line>
+				<line>
+					<reportElement x="95" y="52" width="29" height="1" uuid="524ad9de-0a0d-43ea-851b-f76c2a488811"/>
+				</line>
+				<staticText>
+					<reportElement x="0" y="30" width="94" height="11" uuid="338020ee-7f30-4aca-bee7-4e296f9bf450"/>
+					<textElement>
+						<font size="8" isBold="false"/>
+					</textElement>
+					<text><![CDATA[Tarjeta de credit o debit]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="0" y="41" width="94" height="11" uuid="f49bb2f7-6001-4ab1-9e86-64fe846bda8d"/>
+					<textElement>
+						<font size="8" isBold="false"/>
+					</textElement>
+					<text><![CDATA[Transferencia Bancaria]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="0" y="52" width="95" height="11" uuid="5793648f-6191-40b3-828b-cd5f80288081"/>
+					<textElement>
+						<font size="8" isBold="false"/>
+					</textElement>
+					<text><![CDATA[Billetera Electronica]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="95" y="30" width="29" height="10" uuid="3815d82d-aa42-45c2-bd0c-272646702c98"/>
+					<textElement textAlignment="Center">
+						<font fontName="Impact" size="8" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{metodePaga}==1 ? "X" : ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="95" y="41" width="28" height="10" uuid="821518af-23ca-46b4-af56-a77e9fcf378d"/>
+					<textElement textAlignment="Center">
+						<font fontName="Impact" size="8" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{metodePaga}==2 ? "X" : ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="95" y="53" width="29" height="10" uuid="78a57792-93df-46c2-a5db-71368ca5b8c5"/>
+					<textElement textAlignment="Center">
+						<font fontName="Impact" size="8" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{metodePaga}==3 ? "X" : ""]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="43" splitType="Stretch">
+			<textField>
+				<reportElement x="-20" y="0" width="45" height="30" uuid="eba53884-0076-4575-854a-857b981bf34b"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{num_linia}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="25" y="0" width="68" height="30" uuid="c071e57a-87e6-4478-83ba-30a1974bfe84"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{producte}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="143" y="-5" width="55" height="30" uuid="4aa624e4-0fb5-49ac-b8cd-c7136bdbe3e2"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{quantitat}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="201" y="-5" width="65" height="30" uuid="192733bf-5d60-4752-8408-cf8802a67132"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{preu_unitat}+" €"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="266" y="-5" width="64" height="30" uuid="44287ffe-a34e-47ec-9ac2-1fdf6f2dbc66"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{descompte}==0?"":$F{descompte}+"%"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="458" y="-8" width="40" height="30" uuid="6b9a3a44-8128-405b-afd1-fa1109e9d3ce"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{iva}+"%"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="382" y="-5" width="78" height="30" uuid="16bbc087-32dc-4352-9e05-c9f1cbcb9e0a"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{import_total}+" €"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="330" y="-5" width="55" height="30" uuid="1c6770d2-0b42-40eb-9a5b-fe1682a24ee4"/>
+				<textFieldExpression><![CDATA[$F{preu_final}+" €"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="495" y="-5" width="70" height="30" uuid="3033825b-bd8e-4191-b7d4-ca0986a35dab"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{total_amb_iva}+" €"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="95" y="0" width="52" height="30" uuid="3de88faa-fcc8-4b3e-b7f1-128de5c004ba"/>
+				<textFieldExpression><![CDATA[$F{variant}+"-"+$F{talla}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="15">
+			<textField>
+				<reportElement x="-12" y="0" width="570" height="12" forecolor="#0451BD" uuid="584b5cd3-9bc6-427a-9a67-97a7dc80eafd"/>
+				<textElement textAlignment="Center">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nom_empresa}+", S.L. Docimicili Social: "+$F{adre_empr}+", "+$F{codPos_empr}+" "+$F{localitat_empr}+". Inscrita en el Registre Mercantil Catalunya, Incripció 1ª. C.I.F. "+$F{nif_empr}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<noData>
+		<band height="55">
+			<staticText>
+				<reportElement x="15" y="10" width="415" height="40" uuid="cc750dbe-8c9a-4158-8bff-e5845d397401"/>
+				<textElement>
+					<font size="18"/>
+				</textElement>
+				<text><![CDATA[No hi ha factura amb aquest numero aquest any]]></text>
+			</staticText>
+		</band>
+	</noData>
+</jasperReport>

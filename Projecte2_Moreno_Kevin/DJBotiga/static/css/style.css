@@ -1,0 +1,273 @@
+
+html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+body > main {
+    flex: 1;
+}
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f8f8f8;
+    padding-top: 80px;
+ 
+}
+h1 {
+    text-align: center;
+    color: #333;
+}
+nav {
+    margin-bottom: 20px;
+    padding: 10px;
+    background: #e0e0e0;
+    border-radius: 5px;
+    text-align: center;
+}
+nav a {
+    text-decoration: none;
+    color: #ff6600;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+.container {
+    display: flex;
+    min-height: 100vh; 
+   
+}
+
+.productos-container {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+.producto {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    width: 250px;
+    text-align: center;
+    position: relative;
+}
+.producto .d-flex{
+    min-height: 100px;
+    max-height: 100px;
+}
+.imagenes-variant {
+    width: 100%;
+    height: 200px;
+    position: relative;
+    
+}
+.imagenes-variant img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+.variant {
+    margin-top: 10px;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+}
+.stock {
+    font-size: 14px;
+    margin-top: 10px;
+}
+.button {
+    background: #ff6600;
+    color: white;
+    padding: 10px;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+.button:hover {
+    background: #cc5500;
+}
+form, .categorias {
+    margin-bottom: 20px;
+}
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    display: block;
+    border-radius: 5px;
+    width: 100%;
+}
+ul li a:hover {
+    background: #ff6600;
+    padding: 10px;
+    width: 100%;
+    color: rgb(0, 0, 0);
+}
+.miniaturas {
+    display: flex;
+    gap: 5px;
+    margin-top: 10px;
+    justify-content: center;
+}
+.miniatura {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+.miniatura:hover {
+    border: 2px solid #ff6600;
+}
+.stock {
+    margin-top: 10px;
+    font-weight: bold;
+    color: green;
+}
+
+.sin-stock {
+    color: red;
+}
+@import url(https://fonts.googleapis.com/css?family=Varela+Round);
+
+#Moreno{
+    color: hsla(0, 0%, 0%, .9);
+    font: normal 34px Varela Round, sans-serif;
+    
+    letter-spacing: 1px;
+    
+
+    text-align: center;
+    text-transform: uppercase;
+    
+    animation: move linear 4000ms infinite;  
+}
+@keyframes move {
+    0% {
+      text-shadow:
+        4px -4px 0 rgb(255, 149, 0), 
+        3px -3px 0 rgb(255, 149, 0), 
+        2px -2px 0 rgb(255, 149, 0), 
+        1px -1px 0 rgb(255, 149, 0), 
+        -4px 4px 0 rgb(0, 234, 255), 
+        -3px 3px 0 rgb(0, 234, 255), 
+        -2px 2px 0 rgb(0, 234, 255), 
+        -1px 1px 0 rgb(0, 234, 255)
+      ;
+    }
+    25% {    
+      text-shadow:      
+        -4px -4px 0 rgb(255, 149, 0), 
+        -3px -3px 0 rgb(255, 149, 0),  
+        -2px -2px 0 rgb(255, 149, 0), 
+        -1px -1px 0 rgb(255, 149, 0), 
+        4px 4px 0 rgb(0, 234, 255),   
+        3px 3px 0 rgb(0, 234, 255),   
+        2px 2px 0 rgb(0, 234, 255),  
+        1px 1px 0 rgb(0, 234, 255)     
+      ;
+    }
+    50% {
+      text-shadow:
+        -4px 4px 0 rgb(0, 234, 255), 
+        -3px 3px 0 rgb(0, 234, 255),  
+        -2px 2px 0 rgb(0, 234, 255), 
+        -1px 1px 0 rgb(0, 234, 255),  
+        4px -4px 0 rgb(255, 149, 0), 
+        3px -3px 0 rgb(255, 149, 0),   
+        2px -2px 0 rgb(255, 149, 0), 
+        1px -1px 0 rgb(255, 149, 0) 
+      ;
+    }
+    75% {
+      text-shadow:
+        4px 4px 0 rgb(255, 149, 0), 
+        3px 3px 0 rgb(255, 149, 0), 
+        2px 2px 0 rgb(255, 149, 0), 
+        1px 1px 0 rgb(255, 149, 0), 
+        -4px -4px 0 rgb(0, 234, 255),  
+        -3px -3px 0 rgb(0, 234, 255),   
+        -2px -2px 0 rgb(0, 234, 255),  
+        -1px -1px 0 rgb(0, 234, 255)   
+      ;
+    }
+    100% {
+      text-shadow:
+        4px -4px 0 rgb(0, 234, 255),  
+        3px -3px 0 rgb(0, 234, 255),  
+        2px -2px 0 rgb(0, 234, 255), 
+        1px -1px 0 rgb(0, 234, 255),  
+        -4px 4px 0 rgb(255, 149, 0), 
+        -3px 3px 0 rgb(255, 149, 0), 
+        -2px 2px 0 rgb(255, 149, 0), 
+        -1px 1px 0 rgb(255, 149, 0) 
+      ;
+    }  
+  }
+
+.descuento-etiqueta {
+    position: absolute;
+    z-index: 1;
+    top: 0px;
+    left: 0px;
+    background-color: #ff6600;
+    color: black;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+}
+#fav {
+    z-index: 1;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+.main-image img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+}
+.thumbnail-images img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid #ddd;
+    transition: border 0.3s;
+}
+.thumbnail-images img:hover {
+    border: 2px solid #000;
+}
+.sidebar {
+    position: sticky;
+    top: 10px; 
+    max-height: 90vh; 
+    width: 250px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    margin-right: 20px;
+    
+}

@@ -1,0 +1,12 @@
+!important el docker de jasperserver internament pot tardar uns 10/15min en iniciar tot correctament.
+!important a views.py la funcio pago_exito, l'apartat on s'envia el correu, apartat-> to
+he posat un correo per poder veure la factura, i el altra es el del usuari loginat, en condicions normals esta només el del usuari
+loginat, si voleu veure como s'envia la factura haureu de posar el vostre correu, he evitat posar el de cap profesor perque no se qui
+fara la correcio i també evitar spam.
+
+------------------
+
+La app s'inicia amb el botiga.bat, una vegada iniciada, si obras el google chrome s'haura de veure la pagina de inici de la botiga,
+esta tota la funcionalitat demanada i alguna més aplicada. La botiga es bastant intuitiva gairebé tot es interactiu. 
+
+Qualsevol qüestio no dubteu a preguntar.

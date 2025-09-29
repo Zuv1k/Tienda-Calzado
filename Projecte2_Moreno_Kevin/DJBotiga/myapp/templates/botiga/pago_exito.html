@@ -1,0 +1,42 @@
+{% extends 'botiga/base.html' %}
+
+{% block content %}
+<div class="alert alert-success">
+    <h2>¡Pago realizado con éxito!</h2>
+    <p>Gracias por tu compra, {{ factura.noms_client }}.</p>
+</div>
+
+<h3>Factura N° {{ factura.num_factura }}</h3>
+<p><strong>Fecha:</strong> {{ factura.data_factura }}</p>
+<p><strong>Total:</strong> {{ factura.total_factura }} €</p>
+<div class="container mt-5">
+
+
+
+    <h4>Detalle de la compra:</h4>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio Unidad</th>
+                <th>IVA</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for linea in lineas %}
+            <tr>
+                <td>{{ linea.producte }}</td>
+                <td>{{ linea.quantitat }}</td>
+                <td>{{ linea.preu_unitat }} €</td>
+                <td>{{ linea.iva }} %</td>
+                <td>{{ linea.import_total }} €</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% comment %} <a href="{% url 'product_list' %}" class="btn btn-primary">Volver al inicio</a> {% endcomment %}
+</div>
+{% endblock %}

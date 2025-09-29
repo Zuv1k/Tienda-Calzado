@@ -1,0 +1,178 @@
+{% extends 'botiga/base.html' %}
+
+{% block content %}
+
+    {% if breadcrumb %}
+        <nav>
+            <a href="?">Inici</a>
+            {% for cat in breadcrumb %}
+                > <a href="?categoria={{ cat.id_categoria }}">{{ cat.nom }}</a>
+            {% endfor %}
+        </nav>
+    {% endif %}
+
+    <div class="container" id="menu-side">
+        
+        <div class="sidebar p-3 bg-light border rounded">
+        
+            <form method="GET" class="mb-4">
+                <h2 class="h3 mb-3">Filtres</h2>
+                
+            
+                <div class="mb-3">
+                    <input type="text" name="nom" class="form-control" placeholder="Cerca per nom" value="{{ request.GET.nom }}">
+                </div>
+        
+              
+                <div class="mb-3">
+                    <label for="preu_min" class="form-label">Preu mínim:</label>
+                    <input type="range" name="preu_min" id="preu_min" class="form-range" min="0" max="490" value="{{ request.GET.preu_min|default:0 }}" 
+                        oninput="document.getElementById('preu_min_val').innerText = this.value">
+                    <span id="preu_min_val" class="badge bg-secondary">{{ request.GET.preu_min|default:0 }}</span>
+                </div>
+        
+                
+                <div class="mb-3">
+                    <label for="preu_max" class="form-label">Preu màxim:</label>
+                    <input type="range" name="preu_max" id="preu_max" class="form-range" min="0" max="500" value="{{ request.GET.preu_max|default:9999 }}" 
+                        oninput="document.getElementById('preu_max_val').innerText = this.value">
+                    <span id="preu_max_val" class="badge bg-secondary">{{ request.GET.preu_max|default:1200 }}</span>
+                </div>
+        
+                
+                <div class="mb-3">
+                    <input type="number" name="talla" class="form-control" placeholder="Talla" value="{{ request.GET.talla }}">
+                </div>
+        
+                
+                <button type="submit" class="btn w-100" style="background-color:#ff6600;">Cercar</button>
+            </form>
+        
+        
+            <div class="categorias">
+                <h2 class="h3 mb-3">Categories</h2>
+                <ul class="list-group">
+                    {% if categoria_actual %}
+                        {% for subcat in subcategorias %}
+                            <li class="list-group-item">
+                                <a href="?categoria={{ subcat.id_categoria }}" class="text-decoration-none">{{ subcat.nom }}</a>
+                            </li>
+                        {% endfor %}
+                    {% else %}
+                        {% for cat in subcategorias %}
+                            <li class="list-group-item">
+                                <a href="?categoria={{ cat.id_categoria }}" class="text-decoration-none">{{ cat.nom }}</a>
+                            </li>
+                        {% endfor %}
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    
+        <div class="col-md-9">
+           
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <form method="get" class="d-flex align-items-center gap-2" id="perPageForm">
+                    <label for="per_page" class="mb-0">Productes per pàgina:</label>
+                    <select name="per_page" id="per_page" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+                        <option value="6" {% if request.GET.per_page == "6" %}selected{% endif %}>6</option>
+                        <option value="12" {% if request.GET.per_page == "12" or not request.GET.per_page %}selected{% endif %}>12</option>
+                        <option value="24" {% if request.GET.per_page == "24" %}selected{% endif %}>24</option>
+                        <option value="48" {% if request.GET.per_page == "48" %}selected{% endif %}>48</option>
+                    </select>
+                    {% for key, value in request.GET.items %}
+                        {% if key != "per_page" and key != "page" %}
+                            <input type="hidden" name="{{ key }}" value="{{ value }}">
+                        {% endif %}
+                    {% endfor %}
+                </form>
+            </div>
+
+        <div class="productos-container">
+            {% for producte in page_obj  %}
+                {% with producte.variant_set.first as primera_variant %}
+                    {% if primera_variant %}
+                        <a href="{% url 'variant_detail' primera_variant.id_variant %}" class="producto text-decoration-none text-dark" id="producto-{{ producte.id_producte }}">
+                            <div class="d-flex align-items-center">
+                                <h3>{{ producte.nom }}</h3>
+                            </div>
+                            <div class="variant">
+                                <div class="imagenes-variant">
+                                    {% if primera_variant.descompte and primera_variant.descompte != 0 %}
+                                        <div class="descuento-etiqueta">{{ primera_variant.descompte }}%</div>
+                                    {% endif %}
+
+                                    <i id="fav" class="bi bi-heart"></i>
+
+                                    {% if primera_variant.fotos.all %}
+                                        {% for foto in primera_variant.fotos.all %}
+                                            <img class="imagen-variant" src="{{ foto.imatge.url }}" alt="{{ producte.nom }}"
+                                                style="{% if forloop.first %}opacity: 1;{% else %}opacity: 0;{% endif %}">
+                                        {% endfor %}
+                                    {% else %}
+                                        <p>No hi ha imatges disponibles.</p>
+                                    {% endif %}
+                                </div>
+
+                                <div class="miniaturas">
+                                    {% for variant in producte.variant_set.all %}
+                                        {% if variant.fotos.all %}
+                                        <img class="miniatura"
+                                        src="{{ variant.fotos.first.imatge.url }}"
+                                        alt="{{ variant.color }}"
+                                        onclick="event.stopPropagation(); event.preventDefault(); 
+                                            cambiarImagen(
+                                                '{{ producte.id_producte }}',
+                                                '{{ variant.fotos.first.imatge.url }}',
+                                                '{{ variant.color }}',
+                                                '{{ variant.preu }}',
+                                                '{{ variant.descompte|default:0 }}',
+                                                '{{ variant.id_variant }}',
+                                                [{% for foto in variant.fotos.all %}'{{ foto.imatge.url }}'{% if not forloop.last %}, {% endif %}{% endfor %}]
+                                            );
+                                           
+                                            document.querySelector('#producto-{{ producte.id_producte }}').href = '/variant/{{ variant.id_variant }}/';
+                                        ">
+                                    
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+
+                                <div class="precio fw-bold">
+                                    <p>{{ primera_variant.preu }} €</p>
+                                </div>
+                                {% comment %} 
+                                <div class="stock">
+                                    {% if primera_variant.estoc_set.all|length > 0 %}
+                                        <span>Stock</span>
+                                    {% else %}
+                                        <span class="sin-stock">Sense stock</span>
+                                    {% endif %}
+                                </div> {% endcomment %}
+                            </div>
+                        </a>
+                    {% endif %}
+                {% endwith %}
+            {% endfor %}
+    </div>
+    <div class="d-flex justify-content-start mt-4">
+        <div class="pagination d-flex gap-2">
+            {% if page_obj.has_previous %}
+                <a class="btn btn-outline-secondary" href="?page={{ page_obj.previous_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">Anterior</a>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                    <span class="btn btn-primary disabled">{{ num }}</span>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                    <a class="btn btn-outline-primary" href="?page={{ num }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <a class="btn btn-outline-secondary" href="?page={{ page_obj.next_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">Següent</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
